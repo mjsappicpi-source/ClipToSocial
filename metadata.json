@@ -1,0 +1,6 @@
+{
+  "name": "ClipToSocial — Short-Form Video & Social Media Content for Local Businesses",
+  "description": "Monthly Reels, Shorts, carousel posts, and social media publishing for US local businesses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
