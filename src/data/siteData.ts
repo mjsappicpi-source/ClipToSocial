@@ -62,11 +62,23 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface ClientTestimonial {
+  id: string;
+  slotLabel: string;
+  isVerified: boolean;
+  verifiedRating?: 1 | 2 | 3 | 4 | 5;
+  quote: string;
+  customerLabel: string;
+  businessCategory: string;
+  businessName?: string;
+  avatarSrc?: string;
+}
+
 export const TRUST_HIGHLIGHTS = [
   'No setup fee',
   'Clear monthly limits',
   'We post for you',
-  'Delivery within 48 business hours',
+  'Delivery within 48–72 business hours',
 ];
 
 export const WHAT_WE_CREATE = [
@@ -121,36 +133,36 @@ export const PACKAGES: PackagePlan[] = [
       '6 short videos (up to 30 seconds each)',
       '3 carousel posts (5 to 7 slides each)',
       'Captions and hashtags',
-      'We post for you on Instagram and Facebook',
-      '3 revisions per month included',
+      'Content delivered ready to post',
+      '2 revisions per month included',
     ],
   },
   {
     id: 'Growth',
     name: 'Growth',
-    launchPrice: 249,
-    regularPrice: 449,
-    saveAmount: 200,
+    launchPrice: 349,
+    regularPrice: 635,
+    saveAmount: 286,
     discountLabel: '45% OFF',
     popular: true,
     deliverables: [
-      '10 short videos (up to 30 seconds each)',
-      '5 carousel posts (5 to 7 slides each)',
+      '12 short videos (up to 30 seconds each)',
+      '6 carousel posts (5 to 7 slides each)',
       'Captions, hashtags, and hook text',
       'We post for you on Instagram, Facebook, TikTok, and YouTube Shorts',
-      '5 revisions per month included',
+      '4 revisions per month included',
       'Monthly posting calendar',
     ],
   },
   {
     id: 'Pro',
     name: 'Pro',
-    launchPrice: 349,
-    regularPrice: 649,
-    saveAmount: 300,
-    discountLabel: '46% OFF',
+    launchPrice: 549,
+    regularPrice: 1098,
+    saveAmount: 549,
+    discountLabel: '50% OFF',
     deliverables: [
-      '15 short videos (up to 30 seconds each)',
+      '16 short videos (up to 30 seconds each)',
       '8 carousel posts (5 to 7 slides each)',
       'Captions, hashtags, and hook text',
       'We post for you on Instagram, Facebook, TikTok, and YouTube Shorts',
@@ -589,5 +601,63 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: 'Is there a setup fee?',
     answer:
       'No. There is no setup fee on any monthly package—you pay only the monthly package price.',
+  },
+];
+
+// Replace each entry with verified customer feedback and set `isVerified: true` once collected.
+export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [
+  {
+    id: 'testimonial-medspa',
+    slotLabel: 'Demo Preview · 01',
+    isVerified: false,
+    quote:
+      'Sending quick treatment room clips takes minutes, and our weekly facial Reels and skincare carousels stay consistent without hiring in-house.',
+    customerLabel: 'Owner First & Last Initial',
+    businessCategory: 'Beauty and Med Spa',
+  },
+  {
+    id: 'testimonial-home-improvement',
+    slotLabel: 'Demo Preview · 02',
+    isVerified: false,
+    quote:
+      'Project walkthrough photos turn into clean before-and-after Reels and carousels that help local homeowners trust our crew before calling.',
+    customerLabel: 'Owner First & Last Initial',
+    businessCategory: 'Home Improvement',
+  },
+  {
+    id: 'testimonial-auto-detailing',
+    slotLabel: 'Demo Preview · 03',
+    isVerified: false,
+    quote:
+      'Having foam wash videos and paint correction slides edited and posted every week lets us stay focused inside the bay.',
+    customerLabel: 'Owner First & Last Initial',
+    businessCategory: 'Auto Detailing',
+  },
+  {
+    id: 'testimonial-landscaping',
+    slotLabel: 'Demo Preview · 04',
+    isVerified: false,
+    quote:
+      'Even phone clips from backyard builds turn into polished Shorts and carousels that show off patio and lawn work year-round.',
+    customerLabel: 'Owner First & Last Initial',
+    businessCategory: 'Landscaping',
+  },
+  {
+    id: 'testimonial-fitness-studio',
+    slotLabel: 'Demo Preview · 05',
+    isVerified: false,
+    quote:
+      'Sharing class highlight clips and trainer photos once a week keeps our schedule visible on Reels without daily editing stress.',
+    customerLabel: 'Owner First & Last Initial',
+    businessCategory: 'Fitness Studio',
+  },
+  {
+    id: 'testimonial-local-boutique',
+    slotLabel: 'Demo Preview · 06',
+    isVerified: false,
+    quote:
+      'New arrival racks become clean carousel posts and styled Reels every week while we help shoppers on the sales floor.',
+    customerLabel: 'Owner First & Last Initial',
+    businessCategory: 'Local Boutique',
   },
 ];

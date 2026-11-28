@@ -22,7 +22,7 @@ export default function HeroSection() {
           <div className="lg:col-span-6 space-y-6">
             <div className="space-y-4">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-rose-300">
-                Short Videos and Carousels for Local Business
+                Short-Form Video &amp; Carousel Content for Local Businesses
               </p>
               <h1
                 className="font-serif font-semibold tracking-tight text-white leading-[1.08] max-w-2xl"
@@ -31,14 +31,14 @@ export default function HeroSection() {
                   textWrap: 'balance',
                 }}
               >
-                Turn your everyday work into content people stop to watch.
+                Turn your everyday work into content that gets your business noticed.
               </h1>
             </div>
 
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
-              Send us your photos or raw phone videos. We edit them into Reels, Shorts, and
-              carousel posts, then post them on your Instagram, Facebook, TikTok, and YouTube
-              Shorts accounts for you.
+              Send us your raw phone videos and photos. We&apos;ll transform them into
+              professionally edited Reels, Shorts, and engaging carousel posts, then schedule and
+              publish them across your Instagram, Facebook, TikTok, and YouTube accounts.
             </p>
 
             <div className="space-y-3 pt-1">
@@ -73,31 +73,35 @@ export default function HeroSection() {
           {/* Right Visual Composition */}
           <div className="lg:col-span-6">
             <div className="relative mx-auto max-w-2xl">
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+              <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,275px)_minmax(0,304px)] justify-center gap-6 items-end">
                 {/* 9:16 Vertical Reel Preview */}
                 <motion.div
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                  className="sm:col-span-6 mx-auto w-full max-w-[265px]"
+                  className="mx-auto w-full max-w-[275px] flex flex-col"
                 >
-                  <ReelPreviewPlayer sample={heroReel} compact autoPlayPreview instagramReel />
+                  <div className="w-full">
+                    <ReelPreviewPlayer sample={heroReel} compact autoPlayPreview instagramReel />
+                  </div>
                   <p className="mt-2.5 text-center text-xs text-slate-400">
                     Reel sample: auto detailing
                   </p>
                 </motion.div>
 
-                {/* 4:5 Instagram Carousel Post Preview */}
+                {/* 4:5 Instagram Carousel Post Preview (1080 x 1350 ratio) */}
                 <motion.div
-                  initial={{ opacity: 0, y: 24 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                  className="sm:col-span-6 mx-auto w-full max-w-[300px]"
+                  transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                  className="mx-auto w-full max-w-[304px] flex flex-col"
                 >
-                  <div className="mb-2 text-center text-xs text-slate-400">
-                    Auto detailing carousel
+                  <div className="w-full">
+                    <HeroInstagramCarousel />
                   </div>
-                  <HeroInstagramCarousel />
+                  <p className="mt-2.5 text-center text-xs text-slate-400">
+                    Auto detailing carousel
+                  </p>
                 </motion.div>
               </div>
             </div>

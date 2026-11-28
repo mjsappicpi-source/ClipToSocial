@@ -71,7 +71,7 @@ export default function PackagesSection({
 
                       <div className="flex items-baseline gap-2.5 flex-wrap">
                         <span className="font-serif text-4xl font-semibold tabular-nums leading-none">
-                          ${pkg.launchPrice}
+                          ${pkg.launchPrice.toLocaleString('en-US')}
                           <span
                             className={`text-sm font-sans font-normal ${
                               isPopular ? 'text-slate-300' : 'text-slate-500'
@@ -94,7 +94,8 @@ export default function PackagesSection({
                           isPopular ? 'text-slate-300' : 'text-slate-500'
                         }`}
                       >
-                        Regular ${pkg.regularPrice}, you save ${pkg.saveAmount}
+                        Regular ${pkg.regularPrice.toLocaleString('en-US')}, you save $
+                        {pkg.saveAmount.toLocaleString('en-US')}
                       </p>
                     </div>
 
@@ -140,7 +141,7 @@ export default function PackagesSection({
               </h3>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                 Your launch price stays the same while your plan stays active without a break.
-                Upgrades and returning clients pay the current price.
+                Upgrades and returning clients pay the Regular price.
               </p>
               <p className="pt-1">
                 <a

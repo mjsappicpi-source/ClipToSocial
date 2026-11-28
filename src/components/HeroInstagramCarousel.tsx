@@ -51,9 +51,9 @@ export default function HeroInstagramCarousel() {
   };
 
   return (
-    <div className="w-full rounded-2xl bg-[#101829] border border-white/15 shadow-2xl overflow-hidden text-white select-none">
+    <div className="w-full flex flex-col rounded-2xl bg-[#101829] border border-white/15 shadow-2xl overflow-hidden text-white select-none">
       {/* Instagram Post Header */}
-      <div className="px-3.5 py-2.5 flex items-center justify-between border-b border-white/10 bg-[#0E1626]">
+      <div className="px-3.5 py-2.5 flex items-center justify-between border-b border-white/10 bg-[#0E1626] shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="w-7 h-7 rounded-full bg-gradient-to-tr from-[#F5C451] via-[#E1306C] to-[#833AB4] p-[1.5px] shrink-0">
             <span className="w-full h-full rounded-full bg-[#0B1220] flex items-center justify-center text-[9px] font-bold text-white">
@@ -452,7 +452,7 @@ export default function HeroInstagramCarousel() {
       </div>
 
       {/* Instagram Post Footer: Action Bar, Dots & Caption */}
-      <div className="px-3.5 pt-2.5 pb-3 bg-[#0E1626] border-t border-white/10 space-y-2">
+      <div className="px-3.5 py-2.5 bg-[#0E1626] border-t border-white/10 space-y-1.5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3 text-slate-200" aria-hidden="true">
             <Heart className="w-4 h-4" />

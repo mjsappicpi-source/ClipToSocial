@@ -127,6 +127,90 @@ async function startServer() {
 
     const resendApiKey = process.env.RESEND_API_KEY?.trim();
     const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || 'Jilani@cliptosocial.com';
+    const fromEmail =
+      process.env.CONTACT_FROM_EMAIL?.trim() || 'ClipToSocial Website <onboarding@resend.dev>';
+
+    const escapeHtml = (value: string) =>
+      value
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+    const submittedAt = new Date().toLocaleString('en-US', {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+      timeZone: 'America/New_York',
+    });
+
+    const plainTextDraft = [
+      'New ClipToSocial Client Inquiry',
+      '==============================',
+      `Name: ${name}`,
+      `Business Name: ${businessName}`,
+      `Email: ${email}`,
+      `Phone / WhatsApp: ${phone || 'Not provided'}`,
+      `Business Type: ${businessType}`,
+      `Package Interested In: ${packageInterested}`,
+      `Submitted: ${submittedAt} ET`,
+      '',
+      'Message / Project Details:',
+      message,
+    ].join('\n');
+
+    const htmlDraft = `
+      <div style="font-family: Arial, Helvetica, sans-serif; background-color: #F7F8FB; padding: 24px; color: #0B1220;">
+        <div style="max-width: 600px; margin: 0 auto; background-color: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; overflow: hidden;">
+          <div style="background-color: #0B1220; padding: 20px 24px; border-bottom: 3px solid #A3152E;">
+            <p style="margin: 0; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #FDA4AF; font-weight: 700;">
+              New Website Lead Inquiry
+            </p>
+            <h1 style="margin: 6px 0 0; font-size: 20px; color: #FFFFFF;">
+              ClipToSocial — ${escapeHtml(packageInterested)} Plan
+            </h1>
+          </div>
+          <div style="padding: 24px;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+              <tr>
+                <td style="padding: 8px 0; color: #64748B; width: 170px; border-bottom: 1px solid #F1F5F9;">Name</td>
+                <td style="padding: 8px 0; font-weight: 600; border-bottom: 1px solid #F1F5F9;">${escapeHtml(name)}</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 0; color: #64748B; border-bottom: 1px solid #F1F5F9;">Business Name</td>
+                <td style="padding: 8px 0; font-weight: 600; border-bottom: 1px solid #F1F5F9;">${escapeHtml(businessName)}</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 0; color: #64748B; border-bottom: 1px solid #F1F5F9;">Email</td>
+                <td style="padding: 8px 0; border-bottom: 1px solid #F1F5F9;"><a href="mailto:${encodeURIComponent(email)}" style="color: #A3152E; text-decoration: none;">${escapeHtml(email)}</a></td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 0; color: #64748B; border-bottom: 1px solid #F1F5F9;">Phone / WhatsApp</td>
+                <td style="padding: 8px 0; border-bottom: 1px solid #F1F5F9;">${escapeHtml(phone || 'Not provided')}</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 0; color: #64748B; border-bottom: 1px solid #F1F5F9;">Business Type</td>
+                <td style="padding: 8px 0; border-bottom: 1px solid #F1F5F9;">${escapeHtml(businessType)}</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 0; color: #64748B; border-bottom: 1px solid #F1F5F9;">Package Interested In</td>
+                <td style="padding: 8px 0; font-weight: 600; color: #A3152E; border-bottom: 1px solid #F1F5F9;">${escapeHtml(packageInterested)}</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 0; color: #64748B;">Submitted</td>
+                <td style="padding: 8px 0; color: #475569;">${escapeHtml(submittedAt)} ET</td>
+              </tr>
+            </table>
+            <div style="margin-top: 20px; padding: 16px; background-color: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px;">
+              <p style="margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; color: #64748B; font-weight: 700;">
+                Message / Details
+              </p>
+              <p style="margin: 0; font-size: 14px; line-height: 1.6; white-space: pre-wrap;">${escapeHtml(message)}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    `.trim();
 
     if (resendApiKey) {
       try {
@@ -137,21 +221,12 @@ async function startServer() {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            from: 'ClipToSocial Website <onboarding@resend.dev>',
+            from: fromEmail,
             to: [toEmail],
             reply_to: email,
             subject: `New ClipToSocial Inquiry (${packageInterested}) — ${businessName}`,
-            text: [
-              `Name: ${name}`,
-              `Business Name: ${businessName}`,
-              `Email: ${email}`,
-              `Phone / WhatsApp: ${phone || 'Not provided'}`,
-              `Business Type: ${businessType}`,
-              `Package Interested In: ${packageInterested}`,
-              '',
-              'Message:',
-              message,
-            ].join('\n'),
+            text: plainTextDraft,
+            html: htmlDraft,
           }),
         });
 

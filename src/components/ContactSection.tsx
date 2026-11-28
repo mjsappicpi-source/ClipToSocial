@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { AlertCircle, ArrowUp, CheckCircle2, Mail, Send } from 'lucide-react';
+import { AlertCircle, ArrowUp, CheckCircle2, ExternalLink, Mail, Send } from 'lucide-react';
 import type { PackageId } from '../data/siteData';
+import FacebookIcon from './FacebookIcon';
+import InstagramIcon from './InstagramIcon';
 
 interface ContactSectionProps {
   selectedPackage: PackageId;
@@ -78,19 +80,26 @@ export default function ContactSection({
 
   const buildMailtoHref = () => {
     const subject = encodeURIComponent(
-      `ClipToSocial Inquiry (${form.packageInterested}) — ${form.businessName || form.name}`
+      `New ClipToSocial Inquiry (${form.packageInterested}) — ${form.businessName.trim() || form.name.trim()}`
     );
     const body = encodeURIComponent(
       [
-        `Name: ${form.name}`,
-        `Business name: ${form.businessName}`,
-        `Email: ${form.email}`,
-        `Phone or WhatsApp: ${form.phone || 'Not provided'}`,
-        `Business type: ${form.businessType}`,
-        `Package interested in: ${form.packageInterested}`,
+        'Hi Jilani,',
         '',
-        'Message:',
-        form.message,
+        'Here are my business details to get started with ClipToSocial:',
+        '',
+        '--- Inquiry Summary ---',
+        `Name: ${form.name.trim()}`,
+        `Business Name: ${form.businessName.trim()}`,
+        `Email: ${form.email.trim()}`,
+        `Phone / WhatsApp: ${form.phone.trim() || 'Not provided'}`,
+        `Business Type: ${form.businessType.trim()}`,
+        `Package Interested In: ${form.packageInterested}`,
+        '',
+        'Message / Details:',
+        form.message.trim(),
+        '',
+        '--- Sent via cliptosocial.com ---',
       ].join('\n')
     );
     return `mailto:Jilani@cliptosocial.com?subject=${subject}&body=${body}`;
@@ -225,6 +234,48 @@ export default function ContactSection({
                 <Mail className="w-4 h-4 shrink-0" />
                 <span>Jilani@cliptosocial.com</span>
               </a>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="bg-[#121B2E] border border-white/10 rounded-xl p-5 space-y-2.5">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
+                  Instagram
+                </p>
+                <a
+                  href="https://www.instagram.com/cliptosocial/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow @cliptosocial on Instagram (opens in a new tab)"
+                  className="inline-flex items-center gap-2.5 text-sm sm:text-base font-medium text-white hover:text-rose-200 transition-colors group"
+                >
+                  <InstagramIcon className="w-7 h-7" />
+                  <span className="underline underline-offset-4">@cliptosocial</span>
+                  <ExternalLink
+                    className="w-3.5 h-3.5 text-slate-400 group-hover:text-rose-200 transition-colors shrink-0"
+                    aria-hidden="true"
+                  />
+                </a>
+              </div>
+
+              <div className="bg-[#121B2E] border border-white/10 rounded-xl p-5 space-y-2.5">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
+                  Facebook
+                </p>
+                <a
+                  href="https://www.facebook.com/profile.php?id=61597062989377"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit ClipToSocial on Facebook (opens in a new tab)"
+                  className="inline-flex items-center gap-2.5 text-sm sm:text-base font-medium text-white hover:text-rose-200 transition-colors group"
+                >
+                  <FacebookIcon className="w-7 h-7" />
+                  <span className="underline underline-offset-4">Facebook</span>
+                  <ExternalLink
+                    className="w-3.5 h-3.5 text-slate-400 group-hover:text-rose-200 transition-colors shrink-0"
+                    aria-hidden="true"
+                  />
+                </a>
+              </div>
             </div>
           </div>
 

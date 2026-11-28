@@ -1,3 +1,6 @@
+import FacebookIcon from './FacebookIcon';
+import InstagramIcon from './InstagramIcon';
+
 interface FooterProps {
   onNavigate: (path: string, hash?: string) => void;
 }
@@ -20,19 +23,39 @@ export default function Footer({ onNavigate }: FooterProps) {
               ClipToSocial
             </a>
             <p className="text-slate-400">
-              Looking for automation? Visit{' '}
+              Looking to automate your business? Explore{' '}
               <a
                 href="https://paxovi.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-slate-200 hover:text-white underline underline-offset-4 transition-colors"
               >
-                paxovi.com
+                Paxovi.com
               </a>
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3 text-sm">
+            <a
+              href="https://www.instagram.com/cliptosocial/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="ClipToSocial on Instagram (opens in a new tab)"
+              className="inline-flex items-center gap-2 text-slate-200 hover:text-white transition-colors"
+            >
+              <InstagramIcon className="w-6 h-6" />
+              <span>@cliptosocial</span>
+            </a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61597062989377"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="ClipToSocial on Facebook (opens in a new tab)"
+              className="inline-flex items-center gap-2 text-slate-200 hover:text-white transition-colors"
+            >
+              <FacebookIcon className="w-6 h-6" />
+              <span>Facebook</span>
+            </a>
             <a
               href="/privacy"
               onClick={(e) => {

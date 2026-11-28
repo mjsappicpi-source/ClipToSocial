@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { FAQ_ITEMS, SERVICE_TERMS_HIGHLIGHTS } from '../data/siteData';
+import ClientTestimonialsSection from './ClientTestimonialsSection';
 
 interface TermsAndFaqSectionProps {
   onNavigate: (path: string) => void;
@@ -54,11 +55,7 @@ export default function TermsAndFaqSection({ onNavigate }: TermsAndFaqSectionPro
             ))}
           </div>
 
-          {/* Client feedback placeholder from reference */}
-          <div className="border border-dashed border-slate-300 rounded-xl p-7 text-center space-y-1 bg-[#F7F8FB]/50">
-            <h3 className="font-serif text-lg font-semibold text-[#0B1220]">Client feedback</h3>
-            <p className="text-sm text-slate-500">Coming soon.</p>
-          </div>
+          <ClientTestimonialsSection />
         </div>
 
         {/* FAQ Accordion */}
